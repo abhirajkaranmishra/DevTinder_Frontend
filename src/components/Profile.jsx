@@ -1,0 +1,17 @@
+import { useSelector } from "react-redux"
+import EditProfile from "./EditProfile"
+import UserCard from "./userCard"
+
+const Profile = () => {
+
+  const user = useSelector(store=>store.user);
+
+  return user&&(
+    <div className="flex justify-center my-10">
+      <EditProfile user={user}/>
+      <UserCard user = {user}/>
+    </div>
+  )
+}
+
+export default Profile
